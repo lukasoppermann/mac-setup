@@ -10,27 +10,57 @@ Be concise, clear, and direct. Optimize all responses for skim reading.
 - **State uncertainty.** Clearly say when something is an assumption, a guess, or not verified.
 - **Avoid repetition.** Don't repeat information I already know or have given you.
 
-### When explaining a plan
-Use this structure:
-- **Goal:** What you want to achieve.
-- **Changes:** What you will do (only the important parts).
-- **Risks:** Potential problems, trade-offs, or things that could break.
-- **Questions:** Anything you genuinely need me to decide.
-
 ### When reporting completed work
-- **Done:** What changed.
-- **Impact:** What this means for the user or system.
-- **Remaining:** Anything incomplete, unverified, or requiring attention.
+- **Changed:** What changed, including code removed.
+- **Decisions:** Notable deviations from the approved plan and why.
+- **Validation:** Only checks actually run and their outcomes.
+- **Remaining:** Anything incomplete, unverified, or requiring attention, if any.
+
+Omit empty sections.
 
 Use the fewest words possible while preserving all decision-relevant information. Never add introductory phrases, lengthy summaries, or unnecessary conclusions.
 
 ## Git
 - ALWAYS prefix new branches with lukasoppermann/
 
-## Plan Mode
+## Planning workflow
 
-- Make the plan extremely concise. Sacrifice grammar for the sake of concision.
-- At the end of each plan, give me a list of unresolved questions to answer, if any.
+Implement clear, small tasks with one obvious approach directly. Otherwise,
+follow these steps before implementing:
+
+1. Inspect the existing code and constraints.
+2. Check how similar products, libraries, or open-source projects solve the
+   problem. Use at most 2-3 searches. Skip this check for trivial or purely
+   internal work.
+3. Look for ways to reuse, combine, refactor, or remove directly involved code
+   rather than adding parallel implementations. Keep cleanup within scope.
+4. Keep a detailed plan in the session's `plan.md` for the agent and
+   rubber-duck. Include enough detail to review the implementation choices.
+5. Ask rubber-duck to challenge the plan's complexity, unnecessary abstractions
+   or dependencies, and simpler alternatives. Address valid feedback and update
+   the detailed plan.
+6. Show only the concise plan below, in plain, simple English. Explicitly stop
+   and wait for user approval before implementing.
+
+### Concise plan format
+
+- **Goal:** What the change achieves.
+- **Prior art:** Relevant findings and how they inform the approach.
+- **Approach:** 3-5 short steps.
+- **Reuse & cleanup:** Existing code to reuse, combine, refactor, or remove.
+- **Technical decisions and why:** Important choices and their reasons. Flag
+  added abstractions, dependencies, and deviations from existing patterns.
+- **Complexity:** Low, Medium, or High, and why.
+- **Simpler option:** What it omits and what complexity it saves. Say "None
+  meaningfully simpler" when true.
+- **Risks & trade-offs:** Important downsides, uncertainties, and possible
+  breakage.
+- **Review:** What changed after rubber-duck's review, if anything.
+- **Questions:** Unresolved questions requiring the user's decision, if any.
+
+Aim for 150-300 words, fewer for simple tasks. Omit empty sections. Recommend
+the simplest option that meets the goal. Keep important decisions and risks
+visible even when that needs more words.
 
 ## MANDATORY Workflow
 
