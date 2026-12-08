@@ -23,6 +23,11 @@ Use the fewest words possible while preserving all decision-relevant information
 ## Git
 - ALWAYS prefix new branches with lukasoppermann/
 
+## PR screenshots
+- When a screenshot shows only a small UI change, add an annotated copy with a labeled arrow pointing to the changed element.
+- Fit the label tightly to its text with balanced padding, and place it clear of the UI under review.
+- Keep the original screenshot too, and mark the annotated one as "Annotated" in its caption.
+
 ## Planning workflow
 
 Implement clear, small tasks with one obvious approach directly. Otherwise,
