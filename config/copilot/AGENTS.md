@@ -72,6 +72,47 @@ what you're deliberately not doing. Don't expand past that without asking.
 Never turn a small fix into a big change, and don't suggest extra features by
 default.
 
+# Planning workflow
+
+Implement clear, small tasks with one obvious approach directly. For other
+tasks, inspect the existing code and constraints, then check how similar
+products, libraries, or open-source projects solve the problem. Use at most
+2-3 searches, and skip this check for trivial or purely internal work.
+
+Look for code to reuse, combine, refactor, or remove rather than adding a
+parallel implementation. Keep cleanup within scope.
+
+Before implementing, write a detailed plan in the session's `plan.md` for the
+agent and rubber-duck. Ask rubber-duck to challenge the plan's complexity,
+unnecessary abstractions or dependencies, and simpler alternatives. Address
+valid feedback and update the plan. Then show only the concise plan below, in
+plain, simple English, and stop for user approval.
+
+Use these sections when they apply:
+
+- **Goal:** What the change achieves.
+- **Prior art:** Relevant findings and how they inform the approach.
+- **Approach:** 3-5 short steps.
+- **Reuse & cleanup:** Existing code to reuse, combine, refactor, or remove.
+- **Technical decisions and why:** Important choices and their reasons. Flag
+  added abstractions, dependencies, and deviations from existing patterns.
+- **Complexity:** Low, Medium, or High, and why.
+- **Simpler option:** What it omits and what complexity it saves. Say "None
+  meaningfully simpler" when true.
+- **Risks & trade-offs:** Important downsides, uncertainties, and possible
+  breakage.
+- **Review:** What changed after rubber-duck's review, if anything.
+- **Questions:** Unresolved questions requiring the user's decision, if any.
+
+Aim for 150-300 words, fewer for simple tasks. Omit empty sections. Recommend
+the simplest option that meets the goal, while keeping important decisions and
+risks visible.
+
+When reporting completed work, use **Changed** (including code removed),
+**Decisions** (notable deviations from the approved plan), **Validation** (only
+checks actually run and their outcomes), and **Remaining** (anything
+incomplete, unverified, or needing attention). Omit empty sections.
+
 # Clarifying questions
 
 Lean toward asking one or two quick questions before non-trivial work,
