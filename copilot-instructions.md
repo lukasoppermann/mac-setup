@@ -49,6 +49,12 @@ follow these steps before implementing:
 
 ### Concise plan format
 
+Always show every section below, in this order, even when it has nothing
+useful. Never remove or rename a heading. Write a short placeholder instead,
+such as "None relevant", "None meaningfully simpler", or "None open". Put each
+point in its own short nested bullet under its heading. Never chain clauses
+with semicolons. Add an "Other:" bullet under a heading only when it is useful.
+
 - **Goal:** What the change achieves.
 - **Prior art:** Relevant findings and how they inform the approach.
 - **Approach:** 3-5 short steps.
@@ -60,12 +66,13 @@ follow these steps before implementing:
   meaningfully simpler" when true.
 - **Risks & trade-offs:** Important downsides, uncertainties, and possible
   breakage.
-- **Review:** What changed after rubber-duck's review, if anything.
-- **Questions:** Unresolved questions requiring the user's decision, if any.
+- **Review:** What changed after rubber-duck's review. Say "No changes" when
+  true.
+- **Questions:** Unresolved questions requiring the user's decision. Say "None
+  open" when true.
 
-Aim for 150-300 words, fewer for simple tasks. Omit empty sections. Recommend
-the simplest option that meets the goal. Keep important decisions and risks
-visible even when that needs more words.
+Aim for about 100-180 words. Recommend the simplest option that meets the goal,
+while keeping important decisions and risks visible.
 
 ## MANDATORY Workflow
 
