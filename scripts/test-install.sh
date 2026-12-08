@@ -14,12 +14,14 @@ for pair in \
     "config/finicky.js:.finicky.js" \
     "config/ghostty/config:.config/ghostty/config" \
     "config/macos/DefaultKeyBinding.dict:Library/KeyBindings/DefaultKeyBinding.dict" \
-    "config/copilot/AGENTS.md:.copilot/AGENTS.md"; do
+    "config/copilot/copilot-instructions.md:.copilot/copilot-instructions.md"; do
     source_path=${pair%%:*}
     target_path=${pair#*:}
     [[ -L "$fixture/clean/$target_path" ]]
     [[ $(readlink "$fixture/clean/$target_path") == "$repo/$source_path" ]]
 done
+[[ ! -e "$fixture/clean/.copilot/AGENTS.md" ]]
+[[ ! -L "$fixture/clean/.copilot/AGENTS.md" ]]
 for skill in "$repo"/config/copilot/skills/*; do
     name=${skill##*/}
     [[ -L "$fixture/clean/.copilot/skills/$name" ]]

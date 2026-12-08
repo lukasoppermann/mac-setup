@@ -2,7 +2,7 @@
 
 This repo contains a curated Homebrew bundle and portable settings in
 [`config/`](./config/) for Zsh, Finicky, Ghostty, macOS keyboard bindings, and
-Copilot's global `AGENTS.md` and skills.
+Copilot's global `copilot-instructions.md` and skills.
 It does not migrate accounts, credentials, app data, Git identity, editor
 settings, other AI tools, or company-managed apps.
 
@@ -21,7 +21,7 @@ settings, other AI tools, or company-managed apps.
 `scripts/install.sh` links five individual files into your home directory:
 `~/.zshrc`, `~/.finicky.js`, `~/.config/ghostty/config`,
 `~/Library/KeyBindings/DefaultKeyBinding.dict`, and
-`~/.copilot/AGENTS.md`. It also links each skill folder in
+`~/.copilot/copilot-instructions.md`. It also links each skill folder in
 [`config/copilot/skills/`](./config/copilot/skills/) into `~/.copilot/skills/`.
 Links point to the resolved checkout location, so keep the checkout in place.
 The script creates missing parent directories, never replaces them, and can
@@ -55,15 +55,18 @@ checkout:
 
 The installer does not create or link `~/.zshrc.local`.
 
-The Copilot links include only the global `AGENTS.md` and seven skill folders
-curated from this Mac. The former `issue-contract` skill is installed as
+The Copilot links include only the global `copilot-instructions.md` and seven
+curated skill folders. The former `issue-contract` skill is installed as
 `issue`. The installer leaves any existing `~/.copilot/skills/issue-contract`
 folder alone; review and remove it manually if you no longer need it.
 The local `skill-creator`
 symlink points outside `~/.copilot/skills` and is not migrated. Do not copy or
 link the entire `~/.copilot` directory, which holds sessions and authentication
 data. If your Copilot app settings prompt points at the global instructions,
-set that pointer again on the new Mac. The former
+set that pointer again on the new Mac. If you previously installed the old
+`~/.copilot/AGENTS.md` symlink, remove it manually after checking it points to
+the former repo file. The installer does not remove existing files or links.
+The former
 `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` export pointed at one fixed checkout and
 is not needed for the linked global instructions. Git identities, editor
 settings, other AI-tool configs, shortcuts, and app databases need separate

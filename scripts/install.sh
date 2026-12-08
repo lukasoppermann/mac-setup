@@ -12,14 +12,14 @@ sources=(
     "$repo/config/finicky.js"
     "$repo/config/ghostty/config"
     "$repo/config/macos/DefaultKeyBinding.dict"
-    "$repo/config/copilot/AGENTS.md"
+    "$repo/config/copilot/copilot-instructions.md"
 )
 destinations=(
     "$HOME/.zshrc"
     "$HOME/.finicky.js"
     "$HOME/.config/ghostty/config"
     "$HOME/Library/KeyBindings/DefaultKeyBinding.dict"
-    "$HOME/.copilot/AGENTS.md"
+    "$HOME/.copilot/copilot-instructions.md"
 )
 
 for skill in "$repo"/config/copilot/skills/*; do
